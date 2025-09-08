@@ -66,7 +66,7 @@ def parse_config():
     args.cfg_file = '/media/hamed/Data/WISDOM/tools/cfgs/FS_models/voxel_rcnn.yaml'
     #args.ckpt = '/home/lxh/Documents/Code/Detection3D/DALI_TRO/pretrained/CVPR2023/waymo_xyz_0.2portion/default/ckpt/checkpoint_epoch_10.pth'
     # args.ckpt = '/home/lxh/Documents/Code/Detection3D/DALI_TRO/output/secondiou_waymo2kitti_points/default/ckpt/checkpoint_epoch_40.pth'
-    args.ckpt = '/home/hamed/remote3/det3d/output/voxel_rcnn/2023_snow_5min_balanced/ckpt/checkpoint_epoch_80.pth'
+    args.ckpt = '/home/hamed/remote1/output/voxel_rcnn/2023_late_summer_5min_balanced/ckpt/checkpoint_epoch_80.pth'
     #args.scale = 1.0
 
     # w2n: 1.06(21.8), 1.00(25.1), 1.00(25.1)
@@ -322,10 +322,11 @@ def RC_PPCG(folder_source, folder_out, target='kitti', th_score=0.1, th_pts=[50,
     count2 = 0
     dataloader = target_loader
     #dataloader.dataset.scale = args.scale
-    dataloader_iter = iter(dataloader)    
+    dataloader_iter = iter(dataloader) 
+    from tqdm import tqdm   
     with torch.no_grad():
         a = len(dataloader)
-        for i in range(len(dataloader)):
+        for i in tqdm(range(len(dataloader)), desc="Processing"):
             try:
                 batch_dict = next(dataloader_iter)
             except StopIteration:
@@ -335,7 +336,7 @@ def RC_PPCG(folder_source, folder_out, target='kitti', th_score=0.1, th_pts=[50,
             if name  == '1674662932239420928':
                 print('HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH')
             postfix = ''
-            print(name)
+            # print(name)
             # if exists(folder_out+'/label/'+name+postfix+'.npy'):
             #     continue   
 
@@ -424,7 +425,7 @@ def RC_PPCG(folder_source, folder_out, target='kitti', th_score=0.1, th_pts=[50,
                 scale_l = l/source_info_list[label_j][index_best,2]
                 scale_w = w/source_info_list[label_j][index_best,3]
                 scale_h = h/source_info_list[label_j][index_best,4]
-                print([i,j,pts_list[j].shape[0]])
+                # print([i,j,pts_list[j].shape[0]])
 
                 points_ref = copy.deepcopy(source_points_list[label_j][index_best])
                 points_ref[:,0] *= scale_l
@@ -463,7 +464,7 @@ def RC_PPCG(folder_source, folder_out, target='kitti', th_score=0.1, th_pts=[50,
           
             np.save(folder_out+'/label/'+name+postfix+'.npy', select_boxes)
             np.save(folder_out+'/lidar/'+name+postfix+'.npy', points_final)         
-    print([count1, count2])
+    # print([count1, count2])
 
 
 
@@ -751,8 +752,9 @@ if __name__ == '__main__':
         generate_source_db(source_dbinfo_path, th_numpts)
 
     # step2
-    rc_folder = '/media/hamed/Data/WISDOM/DALI_simulation/RC_PPCG'
-    RC_PPCG(source_dbinfo_path, rc_folder, target='fourseasons')
+    else:    
+        rc_folder = '/media/hamed/Data/WISDOM/DALI_simulation/RC_PPCG'
+        RC_PPCG(source_dbinfo_path, rc_folder, target='fourseasons')
 
     # step3
     # cf_folder = '/media/hamed/Data/WISDOM/DALI_simulation/CF_PPCG'

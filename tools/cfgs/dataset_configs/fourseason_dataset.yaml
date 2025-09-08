@@ -1,10 +1,10 @@
 DATASET: 'FourSeasonDataset'
 
-DATA_PATH: '/home/hamed/remote3/det3d/data/fourseason/ImageSets/2023_late_summer_5min_balanced'
-PATH_LIDAR : '/home/hamed/remote/four_seasons/dataset/2023_late_summer/oust'
-PATH_LABEL: '/home/hamed/remote/detection3d_datasets/four_seasons/imerit_check/label3d_minpts_5/2023_late_summer'
+DATA_PATH: '/home/hamed/remote1/data/fourseason/ImageSets/2023_late_summer_5min_balanced'
+PATH_LIDAR : '/home/hamed/remote2/four_seasons/dataset/2023_late_summer/oust'
+PATH_LABEL: '/home/hamed/remot2/detection3d_datasets/four_seasons/imerit_check/label3d_minpts_5/2023_late_summer'
 
-DATA_PATH_T: '/home/hamed/remote/four_seasons/dataset/2023_snow/oust'
+DATA_PATH_T: '/home/hamed/remote2/four_seasons/dataset/2022_rain/oust'
 
 POINT_CLOUD_RANGE: [-75.2, -75.2, -4, 75.2, 75.2, 2]
 
