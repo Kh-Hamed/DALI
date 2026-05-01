@@ -1,22 +1,22 @@
 DATASET: 'FourSeasonDataset'
 
-DATA_PATH: '/home/hamed/remote1/data/fourseason/ImageSets/2023_late_summer_5min_balanced'
+DATA_PATH: '/home/hamed/remote3/data/fourseason/ImageSets/2023_late_summer_5min_balanced'
 PATH_LIDAR : '/home/hamed/remote2/four_seasons/dataset/2023_late_summer/oust'
 PATH_LABEL: '/home/hamed/remot2/detection3d_datasets/four_seasons/imerit_check/label3d_minpts_5/2023_late_summer'
 
-DATA_PATH_T: '/home/hamed/remote2/four_seasons/dataset/2022_rain/oust'
+DATA_PATH_T: '/home/hamed/remote2/four_seasons/dataset/2023_late_summer/oust'
 
 POINT_CLOUD_RANGE: [-75.2, -75.2, -4, 75.2, 75.2, 2]
 
 INFO_PATH: {
     'train': [fs_infos_train.pkl],
-    'test': [fs_infos_val.pkl],
+    'test': [fs_infos_train.pkl],
 }
 
 
 DATA_SPLIT: {
     'train': train,
-    'test': val
+    'test': train
 }
 
 
@@ -29,7 +29,6 @@ DATA_AUGMENTOR:
     DISABLE_AUG_LIST: ['place_holder']
     AUG_CONFIG_LIST:
         - NAME: gt_sampling
-          GROUND_HEIGHT: -1.95
           DB_INFO_PATH:
               #- /home/hamed/FS2/data/fourseason/fs_dbinfos_train_sampled_1.pkl
               #- /space/userfiles/khatouna/OpenPCDet_FS/data/fourseason/fs_dbinfos_train_sampled_1.pkl

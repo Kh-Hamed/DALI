@@ -63,10 +63,10 @@ def parse_config():
 
     #args.cfg_file = '/home/lxh/Documents/Code/Detection3D/DALI_TRO/tools/cfgs/configs/secondiou_nuscenes2kitti.yaml'
     # args.cfg_file = '/home/lxh/Documents/Code/Detection3D/DALI_TRO/tools/cfgs/configs/secondiou_waymo2kitti_points.yaml'
-    args.cfg_file = '/media/hamed/Data/WISDOM/tools/cfgs/FS_models/voxel_rcnn.yaml'
+    args.cfg_file = '/media/hamed/Data/WISDOM_DALI_comparison/tools/cfgs/FS_models/transfusion_lidar.yaml'
     #args.ckpt = '/home/lxh/Documents/Code/Detection3D/DALI_TRO/pretrained/CVPR2023/waymo_xyz_0.2portion/default/ckpt/checkpoint_epoch_10.pth'
     # args.ckpt = '/home/lxh/Documents/Code/Detection3D/DALI_TRO/output/secondiou_waymo2kitti_points/default/ckpt/checkpoint_epoch_40.pth'
-    args.ckpt = '/home/hamed/remote1/output/voxel_rcnn/2023_late_summer_5min_balanced/ckpt/checkpoint_epoch_80.pth'
+    args.ckpt = '/home/hamed/remote3/output_transfusion_lidar_summer_baseline_geo_only/transfusion_lidar/default/ckpt/checkpoint_epoch_80.pth'
     #args.scale = 1.0
 
     # w2n: 1.06(21.8), 1.00(25.1), 1.00(25.1)
@@ -315,7 +315,7 @@ def RC_PPCG(folder_source, folder_out, target='kitti', th_score=0.1, th_pts=[50,
     if target == 'kitti':
         ray_origins = np.array([0.0,0.0,1.6])
     else:
-        ray_origins = np.array([0.0,0.0,1.8])
+        ray_origins = np.array([0.0,0.0,0.0])
 
     # generate label based on prediction
     count1 = 0
@@ -333,7 +333,7 @@ def RC_PPCG(folder_source, folder_out, target='kitti', th_score=0.1, th_pts=[50,
                 dataloader_iter = iter(dataloader)
                 batch_dict = next(dataloader_iter)
             name = batch_dict['frame_id'][0]
-            if name  == '1674662932239420928':
+            if name  == '1649444923870104064':
                 print('HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH')
             postfix = ''
             # print(name)
@@ -745,7 +745,7 @@ if __name__ == '__main__':
         get_points_from_mesh()    
 
     # step1
-    source_dbinfo_path = '/media/hamed/Data/WISDOM/DALI_simulation' 
+    source_dbinfo_path = '/media/hamed/Data/WISDOM_DALI_comparison/DALI_simulation' 
     if False:
         #source_dbinfo_path = '/media/hamed/Data/WISDOM/DALI_simulation' 
         th_numpts = 200
@@ -753,7 +753,7 @@ if __name__ == '__main__':
 
     # step2
     else:    
-        rc_folder = '/media/hamed/Data/WISDOM/DALI_simulation/RC_PPCG'
+        rc_folder = '/media/hamed/Data/WISDOM_DALI_comparison/DALI_simulation/RC_PPCG'
         RC_PPCG(source_dbinfo_path, rc_folder, target='fourseasons')
 
     # step3

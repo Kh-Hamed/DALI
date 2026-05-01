@@ -73,7 +73,7 @@ def mesh_ray_tracing_point1(pts_ref, ray_origin, pts, bbox=None):
         depth_select = norm_refpts[index_select]
         idx = np.argmin(depth_select)
         index_best = index_select[idx]
-        pts_new.append(pts_ref[index_best])
+        pts_new.append(np.concatenate([pts_ref[index_best, :3], [pts[i, 3]]]))
     pts_new = np.vstack(pts_new)
 
     return pts_new, None

@@ -283,7 +283,8 @@ class FourSeasonDataset(DatasetTemplate):
             'calib': None,
             'image_shape': 0
         }
-
+        if info['point_cloud']['lidar_sequence'] == '1649444923870104064':
+            print('XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX')
         data_dict_bgS_fgS = self.prepare_data(data_dict=input_dict_bgS_fgS)
         # input_dict_bgS_fgT = copy.deepcopy(input_dict_bgS_fgS)
         data_dict_bgS_fgS.pop('num_points_in_gt', None)

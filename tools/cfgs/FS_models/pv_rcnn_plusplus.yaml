@@ -2,8 +2,13 @@ CLASS_NAMES: ['Car', 'Pedestrian', 'Bike']
 
 DATA_CONFIG:
 
-    _BASE_CONFIG_: /space/userfiles/khatouna/OpenPCDet_WOD_DA_FS/tools/cfgs/dataset_configs/fourseason_dataset.yaml
+    _BASE_CONFIG_: /media/hamed/Data/WISDOM_DALI_comparison/tools/cfgs/dataset_configs/fourseason_dataset.yaml
 
+DATA_CONFIG_TAR:
+    # _BASE_CONFIG_: /space/userfiles/khatouna/OpenPCDet_WOD_DA_FS/tools/cfgs/dataset_configs/fourseason_dataset.yaml
+    _BASE_CONFIG_: /media/hamed/Data/WISDOM_DALI_comparison/tools/cfgs/dataset_configs/fourseason_dataset.yaml
+    DATA_PATH: '/home/hamed/remote1/data/fourseason/ImageSets/2022_rain_5min_balanced'
+    PATH_LIDAR: '/home/hamed/remote2/four_seasons/dataset/2022_rain/oust'
 
 MODEL:
     NAME: PVRCNNPlusPlus
